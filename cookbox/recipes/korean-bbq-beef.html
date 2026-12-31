@@ -76,6 +76,14 @@ article.recipe .note{color:var(--muted);font-style:italic;font-size:16px;line-he
 article.recipe .src{color:var(--muted);font-size:13px;margin-top:22px}
 article.recipe .src a{color:#000}
 .back{display:inline-block;margin-top:40px;font-weight:700;text-decoration:none;background:var(--accent);color:#fff;padding:14px 34px;border-radius:4px}
+/* Instant Pot / Crockpot toggle (test) */
+.mode-toggle{display:flex;max-width:640px;margin:26px auto 6px;background:#f3f5f1;border:2px solid #000;border-radius:999px;padding:6px;gap:6px}
+.mode-toggle button{flex:1;min-height:64px;border:0;border-radius:999px;padding:16px 10px;font:inherit;font-size:20px;font-weight:800;cursor:pointer;background:transparent;color:#000}
+.mode-toggle button[aria-pressed="true"]{background:#000;color:#fff}
+.mode-toggle button:focus-visible{outline:4px solid #000;outline-offset:3px}
+@media (max-width:680px){
+ .mode-toggle button{font-size:19px;min-height:60px;padding:14px 6px}
+}
 @media (max-width:680px){
  .card{flex-direction:column;height:auto}
  .card img{width:100%;min-width:0;height:190px}
@@ -102,6 +110,10 @@ article.recipe .src a{color:#000}
   <h1>Korean BBQ Beef</h1>
   <p class="meta">Prep 15 min · Instant Pot 35 min + 15 min release, or Crockpot Low 6 hrs / High 4 hrs · 10 bowls · 505 cal, 36g protein each</p>
   <p class="intro">Meal-prep bowls: shredded Korean BBQ beef over rice, spicy cream on top. Low salt — low-sodium soy cut to 3 tbsp, oyster sauce halved, no added salt in beef.</p>
+  <div class="mode-toggle" role="group" aria-label="Choose cooking method">
+    <button type="button" id="btn-instant-pot" aria-pressed="true" aria-controls="steps-instant-pot">⚡ Instant Pot</button>
+    <button type="button" id="btn-crockpot" aria-pressed="false" aria-controls="steps-crockpot">🍲 Crockpot</button>
+  </div>
   <div class="cols">
     <div class="ing">
       <h2>Ingredients</h2>
@@ -132,14 +144,40 @@ article.recipe .src a{color:#000}
     </div>
     <div class="method">
       <h2>Method</h2>
+      <div id="steps-instant-pot">
       <ol>
       <li>Mix soy, gochujang, mirin, honey, garlic, ginger, pepper.</li>
-      <li>INSTANT POT: Pour sauce in first. Beef on top, coat with sauce. Lid on, Sealing. Pressure Cook High 35 min. Natural release 15 min.</li>
-      <li>CROCKPOT: Beef in, sauce over top. Low 6 hrs or High 4 hrs.</li>
+      <li>Pour sauce in Instant Pot first. Beef on top, coat with sauce.</li>
+      <li>Lid on, Sealing. <strong>Pressure Cook High 35 min.</strong></li>
+      <li><strong>Natural release 15 min.</strong></li>
       <li>Shred beef in its juices. Stir in oyster sauce + sesame oil.</li>
       <li>Spicy cream: whisk yogurt, gochujang, chili crisp, milk, pinch salt, pepper.</li>
       <li>Cook rice. Bowl: rice, beef, spicy cream, sesame seeds, green onions.</li>
       </ol>
+      </div>
+      <div id="steps-crockpot" hidden>
+      <ol>
+      <li>Mix soy, gochujang, mirin, honey, garlic, ginger, pepper.</li>
+      <li>Beef in crockpot, sauce over top. Mix.</li>
+      <li>Lid on. <strong>Low 6 hrs</strong> or <strong>High 4 hrs.</strong></li>
+      <li>Shred beef in its juices. Stir in oyster sauce + sesame oil.</li>
+      <li>Spicy cream: whisk yogurt, gochujang, chili crisp, milk, pinch salt, pepper.</li>
+      <li>Cook rice. Bowl: rice, beef, spicy cream, sesame seeds, green onions.</li>
+      </ol>
+      </div>
+      <script>
+      (function(){
+        var bIP=document.getElementById('btn-instant-pot'),bCP=document.getElementById('btn-crockpot');
+        var sIP=document.getElementById('steps-instant-pot'),sCP=document.getElementById('steps-crockpot');
+        function setMode(ip){
+          bIP.setAttribute('aria-pressed',ip?'true':'false');
+          bCP.setAttribute('aria-pressed',ip?'false':'true');
+          sIP.hidden=!ip; sCP.hidden=ip;
+        }
+        bIP.addEventListener('click',function(){setMode(true);});
+        bCP.addEventListener('click',function(){setMode(false);});
+      })();
+      </script>
       <p class="note">Low salt: low-sodium soy 3 tbsp (not 5), oyster sauce 2 tbsp (not 4), no added salt in beef, pinch only in cream. Instant Pot High 35 min + 15 min natural release, or crockpot Low 6 hrs / High 4 hrs.</p>
     </div>
   </div>
